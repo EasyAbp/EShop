@@ -44,6 +44,13 @@ namespace EasyAbp.EShop.Plugins.Coupons.Coupons
         public async Task Should_CouponType_DiscountAmount(decimal couponConditionAmount, decimal couponDiscountAmount,
             decimal productSkuPrice, decimal discountAmount, CouponType couponType, bool throws)
         {
+            // InlineData holds doubles. .NET 11 converts a double to decimal exactly (2.3 becomes
+            // 2.2999999999999998...), so round the amounts back to the cents they stand for.
+            couponConditionAmount = decimal.Round(couponConditionAmount, 2);
+            couponDiscountAmount = decimal.Round(couponDiscountAmount, 2);
+            productSkuPrice = decimal.Round(productSkuPrice, 2);
+            discountAmount = decimal.Round(discountAmount, 2);
+
             var template = new CouponTemplate(Guid.NewGuid(), null, null, couponType, "UName", "DName", "Desc", null
                 , DateTime.Now.AddDays(-1), DateTime.Now.AddDays(1), couponConditionAmount, couponDiscountAmount, "USD",
                 true, null);
